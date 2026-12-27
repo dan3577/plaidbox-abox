@@ -1,4 +1,5 @@
 name: Build & Publish PlaidBox Signed Repo
+# 推送 apps/** 或本文件改动自动触发；也可在 Actions 页手动 Run workflow
 
 on:
   push:

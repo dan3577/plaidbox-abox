@@ -36,11 +36,12 @@ apps/ota.cleaner/                 # 应用源码（tpkg.json / webapp.json / con
 public-repo/
 ├── index.json          # TeslaRepoIndex v2（含 sha256 / size_bytes / 兼容性 / 下载 URL）
 ├── index.json.sig      # index.json 的 ECDSA P-256 签名
-├── repo.pub            # 源公钥
 ├── icons/ota.cleaner.png
 ├── pkgs/ota.cleaner-2.1.0.tpkg.tar.gz
 └── COMPATIBILITY.md
 ```
+
+> 源公钥（`pubkey_ecdsa_p256_pem` / `pubkey_sha256`）内嵌在 `index.json` 的 `repo` 字段中，车机首次订阅时按 TOFU 计算并钉扎指纹。
 
 ## 启用步骤（仅首次）
 
