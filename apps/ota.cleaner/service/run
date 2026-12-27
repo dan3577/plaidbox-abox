@@ -1,0 +1,36 @@
+#!/bin/bash
+# PlaidBox L4 Companion Service: ota.cleaner v2.0.0
+# OTA 弹窗固件清理 + INFOZ 2026.26.200.11 固件补丁（/var/car-menu 副本 + bind-mount）。
+set -u
+export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:${PATH:-}"
+
+APP_ID="ota.cleaner"
+APP_DIR="/opt/games/usr/appstore/webapps/${APP_ID}"
+SVC_DIR="/run/appstore/services/${APP_ID}"
+DATA_DIR="/opt/games/var/Plugin.${APP_ID}"
+PY="$APP_DIR/service/otactl.py"
+
+mkdir -p "$SVC_DIR" "$DATA_DIR" /run/appstore/statusbar
+
+PY_BIN=""
+for c in /usr/bin/python3 /usr/local/bin/python3 /bin/python3 python3; do
+    if command -v "$c" >/dev/null 2>&1; then
+        PY_BIN="$(command -v "$c")"
+        break
+    fi
+done
+
+if [ -z "$PY_BIN" ] || [ ! -f "$PY" ]; then
+    echo "[${APP_ID}] ERROR: python3 或核心脚本缺失 (${PY})" >&2
+    echo '{"ok":false,"error":"python3 or otactl.py missing"}' > "$SVC_DIR/heartbeat.json"
+    exit 1
+fi
+
+echo "[${APP_ID}] starting with ${PY_BIN} uid=$(id -u)"
+while true; do
+    printf '{"ok":true,"pid":%s,"at":"%s"}\n' "$$" "$(date -Iseconds 2>/dev/null || date)" > "$SVC_DIR/heartbeat.json"
+    "$PY_BIN" "$PY" serve
+    rc=$?
+    echo "[${APP_ID}] server exited rc=${rc}, restarting in 3s" >&2
+    sleep 3
+done

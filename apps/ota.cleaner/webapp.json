@@ -1,0 +1,35 @@
+{
+    "ota.cleaner": {
+        "title": "OTA & Patches",
+        "url": "http://127.0.0.1:49508/?v=2.1.0",
+        "platforms": [
+            "infoz",
+            "ice",
+            "krk2e"
+        ],
+        "useBrowserDeepLink": false,
+        "allowedUrls": [
+            "^http[s]*://localhost:49508/.*",
+            "^http[s]*://127\\.0\\.0\\.1:49508/.*",
+            "^http[s]*://localhost:49541/.*",
+            "^http[s]*://127\\.0\\.0\\.1:49541/.*"
+        ],
+        "showLoading": false,
+        "iconImage": "./icon.png",
+        "buttonImage": "",
+        "showInLauncher": true,
+        "appIconIsVisibleExpression": "{true}",
+        "allowInDrive": false,
+        "canMaximizeAppWindow": true,
+        "showAppWindowTopBar": true,
+        "appWindowDefaultOpensToMaximized": false,
+        "appWindowDefaultOpensToWindowed": true,
+        "isBackgroundMainlyDark": true,
+        "appWindowBackgroundColorDefinition": "#0d0f14 #0d0f14 #0d0f14",
+        "verticalOffsetForTopAppWindowBar": 60,
+        "allowedWithBaseConnectivity": true,
+        "zoom": {
+            "default": 0.0
+        }
+    }
+}

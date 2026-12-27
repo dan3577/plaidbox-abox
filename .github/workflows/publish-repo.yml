@@ -1,0 +1,60 @@
+name: Build & Publish PlaidBox Signed Repo
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - "apps/**"
+      - ".github/workflows/publish-repo.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-22.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch PlaidBox SDK
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/jiahao2333/PlaidBox/main/sdk/tesla_app_sdk.py -o /tmp/tesla_app_sdk.py
+
+      - name: Pack & Sign Apps into TeslaRepoIndex v2
+        env:
+          REPO_SIGNING_KEY: ${{ secrets.REPO_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          printf '%s\n' "$REPO_SIGNING_KEY" > /tmp/repo.key
+          chmod 600 /tmp/repo.key
+          mkdir -p /tmp/pkgs public-repo
+          for app_dir in apps/*; do
+            [ -f "$app_dir/tpkg.json" ] || continue
+            python3 /tmp/tesla_app_sdk.py pack "$app_dir" -o /tmp/pkgs --sign-key /tmp/repo.key
+          done
+          python3 /tmp/tesla_app_sdk.py repo-build /tmp/pkgs \
+            -o public-repo \
+            --repo-id "${{ github.repository_owner }}-repo" \
+            --repo-name "OTA 清理与车机补丁" \
+            --maintainer "${{ github.repository_owner }}" \
+            --base-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}" \
+            --sign-key /tmp/repo.key
+          python3 /tmp/tesla_app_sdk.py repo-report public-repo/index.json -o public-repo/COMPATIBILITY.md || true
+          rm -f /tmp/repo.key
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public-repo
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

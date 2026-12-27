@@ -1,0 +1,4 @@
+public-repo/
+*.key
+*.sig.tmp
+__pycache__/
