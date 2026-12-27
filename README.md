@@ -43,16 +43,6 @@ public-repo/
 
 > 源公钥（`pubkey_ecdsa_p256_pem` / `pubkey_sha256`）内嵌在 `index.json` 的 `repo` 字段中，车机首次订阅时按 TOFU 计算并钉扎指纹。
 
-## 启用步骤（仅首次）
-
-1. 新建公开仓库（例如 `plaidbox-abox`），把本目录推送到 `main` 分支。
-2. 仓库 **Settings → Secrets and variables → Actions** 新增 Secret：
-   - Name：`REPO_SIGNING_KEY`
-   - Value：本地签名私钥 `ota-signing.key` 的完整 PEM 内容（**绝不可提交到仓库**）。
-3. 仓库 **Settings → Pages**：Source 选 **GitHub Actions**。
-4. 到 **Actions** 手动运行一次 `Build & Publish PlaidBox Signed Repo`（或推送一次触发），等待 Pages 部署完成。
-5. 车机 PlaidBox 应用商店 → 源库 → 添加 `https://dan3577.github.io/plaidbox-abox/index.json` 并同步。
-
 ## 发版
 
 修改 `apps/ota.cleaner/tpkg.json` 的 `version` 与 `changelog`（同步 `otactl.py` 的 `VERSION`、`config`/`webapp.json` 里的 `?v=` 参数），提交并推送到 `main`，Actions 会自动重新打包签名并上线。同一把私钥必须保持不变，否则已订阅车机会触发 TOFU 公钥指纹拦截。
