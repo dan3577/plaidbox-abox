@@ -141,7 +141,6 @@ pre{background:#0b0d12;border:1px solid #242b3a;border-radius:11px;padding:12px 
       <section class="view" id="view-patch">
         <div class="card">
           <h2>固件补丁（仅适配 INFOZ 2026.26.200.11）</h2>
-          <div id="patchLibs" class="muted">读取补丁状态中…</div>
           <div id="patchBlocks"></div>
           <div id="patchList" class="swgrid"></div>
           <div class="row" style="margin-top:10px">
@@ -318,12 +317,6 @@ function updatePatchBtn(){
 }
 function renderPatches(){
   if(!PATCH) return;
-  const libs=PATCH.libs||[];
-  $('patchLibs').innerHTML='目标固件 <span class="mono">'+esc(PATCH.firmware_target||'')+'</span>　'+libs.map(l=>{
-    let st=l.mounted?badge('已挂载补丁副本','green'):(l.orig_exists?badge('原厂','ok'):badge('缺失','red'));
-    if(l.copy_exists&&!l.mounted) st+=' '+badge('副本存在','amber');
-    return '<span style="white-space:nowrap">'+badge(l.title)+st+'</span>';
-  }).join(' ');
   const g=PATCH.gates||{};
   let b='';
   (g.blocks||[]).forEach(x=>{b+='<div class="warn">⛔ '+esc(x)+'</div>';});

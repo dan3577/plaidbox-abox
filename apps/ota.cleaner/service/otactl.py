@@ -36,7 +36,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 APP_ID = "ota.cleaner"
-VERSION = "2.1.1"
+VERSION = "2.1.2"
 DATA_DIR = Path(os.environ.get("OTA_DATA_DIR", "/opt/games/var/Plugin.ota.cleaner"))
 STATUSBAR_DIR = Path(os.environ.get("OTA_STATUSBAR_DIR", "/run/appstore/statusbar"))
 CONFIG_FILE = DATA_DIR / "config.json"

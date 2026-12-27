@@ -10,7 +10,7 @@
     "dock",
     "statusbar"
   ],
-  "version": "2.1.1",
+  "version": "2.1.2",
   "glyph": "OTA",
   "color": "linear-gradient(135deg,#0f766e,#0e7490)",
   "permission_level": "L4",
@@ -27,7 +27,7 @@
     "allowed_domains": [],
     "cgroup_memory_mb": 256
   },
-  "changelog": "v2.1.1：补丁特性「USS 十区显示」更名为「超声波雷达10分区显示」；v2.1.0：界面改为左侧菜单 + 独立功能页（OTA 清理 / 固件补丁 / 操作记录 / 诊断输出），补丁特性改为开关式列表（仅名称）；新增 ZZctines/tesla-infoz-fsd-control 的「FSD 控制权」补丁（12 个函数恒 true，GUI 12 处 + VAPI 12 处共 24 处，累计 9 个特性 / 51 处补丁）；v2.0.0：新增「固件补丁」模块，整合 smart-summon-utils 与 drive-modes-tlssc；v1.0.0：OTA 弹窗固件清理。",
+  "changelog": "v2.1.2：补丁页移除「目标固件 + 三个库挂载状态」状态行，界面只保留功能开关；v2.1.1：补丁特性「USS 十区显示」更名为「超声波雷达10分区显示」；v2.1.0：界面改为左侧菜单 + 独立功能页（OTA 清理 / 固件补丁 / 操作记录 / 诊断输出），补丁特性改为开关式列表（仅名称）；新增 ZZctines/tesla-infoz-fsd-control 的「FSD 控制权」补丁（12 个函数恒 true，GUI 12 处 + VAPI 12 处共 24 处，累计 9 个特性 / 51 处补丁）；v2.0.0：新增「固件补丁」模块，整合 smart-summon-utils 与 drive-modes-tlssc；v1.0.0：OTA 弹窗固件清理。",
   "compatibility": {
     "platforms": [
       "infoz",
