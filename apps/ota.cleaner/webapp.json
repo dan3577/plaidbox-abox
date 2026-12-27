@@ -1,7 +1,7 @@
 {
     "ota.cleaner": {
         "title": "OTA & Patches",
-        "url": "http://127.0.0.1:49508/?v=2.1.0",
+        "url": "http://127.0.0.1:49508/?v=2.1.1",
         "platforms": [
             "infoz",
             "ice",

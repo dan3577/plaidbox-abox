@@ -16,11 +16,11 @@ eca6a08c82bd9dde0afa7e53fcfd08fcb1a9fc3772adefd9ee82754c9ab46ef8
 
 ## 应用内容
 
-`ota.cleaner` v2.1.0（名称「OTA 清理与车机补丁」，启动器标题「OTA & Patches」，L4）：
+`ota.cleaner` v2.1.1（名称「OTA 清理与车机补丁」，启动器标题「OTA & Patches」，L4）：
 
 - **OTA 清理**：只删除当前中控弹窗版本对应的已下载 OTA 固件（`/var/spool/zen-updater`、`/var/spool/updater`），P 档与安装/刷写联锁，删除后复位原厂更新提示；不碰其他版本、地图/游戏包、应用商店与系统分区。
 - **固件补丁**（仅测试固件 INFOZ 2026.26.200.11）：9 个开关式特性 / 51 处字节补丁，涉及 `libQtCarGUI`、`libQtCarUtils`、`libQtCarVAPI`；应用前逐条校验原厂字节，固件升级后自动拒绝；支持一键恢复原厂。
-  - 智能召唤 1000m 限值、配置变化不自动重启 GUI、加速模式多档位、牵引力控制滑块恒显示、TLSSC 红绿灯停车/绿灯跟随、自动换挡、AP 速度限制、USS 十区显示、FSD 控制权
+  - 智能召唤 1000m 限值、配置变化不自动重启 GUI、加速模式多档位、牵引力控制滑块恒显示、TLSSC 红绿灯停车/绿灯跟随、自动换挡、AP 速度限制、超声波雷达10分区显示、FSD 控制权
 - **操作记录 / 诊断输出**：左侧菜单分页查看。
 
 ## 仓库结构
@@ -37,7 +37,7 @@ public-repo/
 ├── index.json          # TeslaRepoIndex v2（含 sha256 / size_bytes / 兼容性 / 下载 URL）
 ├── index.json.sig      # index.json 的 ECDSA P-256 签名
 ├── icons/ota.cleaner.png
-├── pkgs/ota.cleaner-2.1.0.tpkg.tar.gz
+├── pkgs/ota.cleaner-2.1.1.tpkg.tar.gz
 └── COMPATIBILITY.md
 ```
 

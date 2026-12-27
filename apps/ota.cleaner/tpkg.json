@@ -3,14 +3,14 @@
   "app_id": "ota.cleaner",
   "name": "OTA 清理与车机补丁",
   "launcher_title_ascii": "OTA & Patches",
-  "summary": "车机维护三合一：① 只删除当前中控弹窗版本的已下载 OTA 固件（读取 GUI_softwareUpdateVersion 与更新状态，严格联锁后仅清理 /var/spool/zen-updater 或 /var/spool/updater 中匹配当前版本的暂存项，其他版本保留，清理后 update-progress reset 复位提示）；② 适配 INFOZ 2026.26.200.11 的可选固件补丁（智能召唤 1000m 限值、配置变化不重启 GUI、加速模式多档位、牵引力控制滑块、TLSSC、自动换挡、AP 速度限制、USS 十区、FSD 控制权），逐字节校验原厂基线后在 /var/car-menu/*.patch 副本上打补丁并 bind-mount，支持一键恢复原厂；③ 左侧菜单分页界面（OTA 清理 / 固件补丁 / 操作记录 / 诊断输出），补丁特性为开关式列表。",
+  "summary": "车机维护三合一：① 只删除当前中控弹窗版本的已下载 OTA 固件（读取 GUI_softwareUpdateVersion 与更新状态，严格联锁后仅清理 /var/spool/zen-updater 或 /var/spool/updater 中匹配当前版本的暂存项，其他版本保留，清理后 update-progress reset 复位提示）；② 适配 INFOZ 2026.26.200.11 的可选固件补丁（智能召唤 1000m 限值、配置变化不重启 GUI、加速模式多档位、牵引力控制滑块、TLSSC、自动换挡、AP 速度限制、超声波雷达10分区显示、FSD 控制权），逐字节校验原厂基线后在 /var/car-menu/*.patch 副本上打补丁并 bind-mount，支持一键恢复原厂；③ 左侧菜单分页界面（OTA 清理 / 固件补丁 / 操作记录 / 诊断输出），补丁特性为开关式列表。",
   "category": "tools",
   "type": "webapp",
   "surfaces": [
     "dock",
     "statusbar"
   ],
-  "version": "2.1.0",
+  "version": "2.1.1",
   "glyph": "OTA",
   "color": "linear-gradient(135deg,#0f766e,#0e7490)",
   "permission_level": "L4",
@@ -27,7 +27,7 @@
     "allowed_domains": [],
     "cgroup_memory_mb": 256
   },
-  "changelog": "v2.1.0：界面改为左侧菜单 + 独立功能页（OTA 清理 / 固件补丁 / 操作记录 / 诊断输出），补丁特性改为开关式列表（仅名称）；新增 ZZctines/tesla-infoz-fsd-control 的「FSD 控制权」补丁（12 个函数恒 true，GUI 12 处 + VAPI 12 处共 24 处，累计 9 个特性 / 51 处补丁）；v2.0.0：新增「固件补丁」模块，整合 smart-summon-utils 与 drive-modes-tlssc；v1.0.0：OTA 弹窗固件清理。",
+  "changelog": "v2.1.1：补丁特性「USS 十区显示」更名为「超声波雷达10分区显示」；v2.1.0：界面改为左侧菜单 + 独立功能页（OTA 清理 / 固件补丁 / 操作记录 / 诊断输出），补丁特性改为开关式列表（仅名称）；新增 ZZctines/tesla-infoz-fsd-control 的「FSD 控制权」补丁（12 个函数恒 true，GUI 12 处 + VAPI 12 处共 24 处，累计 9 个特性 / 51 处补丁）；v2.0.0：新增「固件补丁」模块，整合 smart-summon-utils 与 drive-modes-tlssc；v1.0.0：OTA 弹窗固件清理。",
   "compatibility": {
     "platforms": [
       "infoz",

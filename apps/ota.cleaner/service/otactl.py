@@ -36,7 +36,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 APP_ID = "ota.cleaner"
-VERSION = "2.1.0"
+VERSION = "2.1.1"
 DATA_DIR = Path(os.environ.get("OTA_DATA_DIR", "/opt/games/var/Plugin.ota.cleaner"))
 STATUSBAR_DIR = Path(os.environ.get("OTA_STATUSBAR_DIR", "/run/appstore/statusbar"))
 CONFIG_FILE = DATA_DIR / "config.json"
@@ -1121,7 +1121,7 @@ PATCH_FEATURES = [
     },
     {
         "id": "uss_ten_zone",
-        "name": "USS 十区显示",
+        "name": "超声波雷达10分区显示",
         "source": "ZZctines/tesla-infoz-drive-modes-tlssc",
         "desc": "VAPI updateValue 恒走标准/USS 分支 + 状态对象输入改回 RUBBERBAND_status",
         "patches": [
