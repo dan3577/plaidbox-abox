@@ -5,7 +5,7 @@
 ## 订阅地址
 
 ```
-https://__GITHUB_USER__.github.io/__REPO_NAME__/index.json
+https://dan3577.github.io/plaidbox-abox/index.json
 ```
 
 公钥指纹（SHA-256，首次订阅时核对）：
@@ -44,13 +44,13 @@ public-repo/
 
 ## 启用步骤（仅首次）
 
-1. 新建公开仓库（例如 `__REPO_NAME__`），把本目录推送到 `main` 分支。
+1. 新建公开仓库（例如 `plaidbox-abox`），把本目录推送到 `main` 分支。
 2. 仓库 **Settings → Secrets and variables → Actions** 新增 Secret：
    - Name：`REPO_SIGNING_KEY`
    - Value：本地签名私钥 `ota-signing.key` 的完整 PEM 内容（**绝不可提交到仓库**）。
 3. 仓库 **Settings → Pages**：Source 选 **GitHub Actions**。
 4. 到 **Actions** 手动运行一次 `Build & Publish PlaidBox Signed Repo`（或推送一次触发），等待 Pages 部署完成。
-5. 车机 PlaidBox 应用商店 → 源库 → 添加 `https://__GITHUB_USER__.github.io/__REPO_NAME__/index.json` 并同步。
+5. 车机 PlaidBox 应用商店 → 源库 → 添加 `https://dan3577.github.io/plaidbox-abox/index.json` 并同步。
 
 ## 发版
 
